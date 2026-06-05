@@ -1,0 +1,19 @@
+{
+  "name": "postgres-sink-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+    "topics": "myserver.sourcedb.users,myserver.sourcedb.posts,myserver.sourcedb.comments,myserver.sourcedb.tags",
+    "connection.url": "jdbc:postgresql://postgresql:5432/targetdb",
+    "connection.username": "postgres",
+    "connection.password": "postgrespass",
+    "insert.mode": "upsert",
+    "primary.key.mode": "record_key",
+    "schema.evolution": "basic",
+    "table.name.format": "${topic}",
+    "transforms": "route",
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "myserver\\.sourcedb\\.(.*)",
+    "transforms.route.replacement": "$1"
+  }
+}
